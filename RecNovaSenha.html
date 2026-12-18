@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperação de senha: nova senha</title>
+<link rel="icon" href="images/logo-sebrae-azul.png">
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{
+--color-text-primary:#243342;
+--color-text-label-default:#525264;
+--color-text-tertiary:#757582;
+--color-text-placeholder:#757582;
+--color-text-brand-primary:#2a4fda;
+--color-text-negative:#b0222a;
+--color-text-positive:#0b7a4b;
+--color-bg-primary:#ffffff;
+--color-bg-brand-solid:#2a4fda;
+--color-bg-brand-subtle:#eef1fc;
+--color-bg-negative-subtle:#fdf1f1;
+--color-bg-positive-subtle:#e6f4ee;
+--color-bg-disabled:#f0f0f2;
+--color-border-primary:#757582;
+--color-border-brand:#2a4fda;
+--color-border-negative:#b0222a;
+--color-border-positive:#0b7a4b;
+--color-border-secondary:#d6d9e0;
+--color-icon-primary:#757582;
+--color-icon-brand:#2a4fda;
+--color-icon-positive:#0b7a4b;
+--color-focus-ring:#2a4fda;
+--color-focus-ring-error:#b0222a;
+}
+input::placeholder{color:var(--color-text-placeholder);opacity:1}
+input:focus{border-color:var(--color-border-brand);box-shadow:0 0 0 1px var(--color-border-brand)}
+input[aria-invalid=true]{border-color:var(--color-border-negative);box-shadow:0 0 0 1px var(--color-border-negative)}
+a{color:var(--color-text-brand-primary)}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+input[aria-invalid=true]:focus-visible{outline-color:var(--color-focus-ring-error)}
+.opt:hover{border-color:var(--color-border-brand);background:var(--color-bg-brand-subtle)}
+h1:focus{outline:none}
+/* fx-v1 */
+:root{--color-text-positive:#0b7a4b;--color-bg-brand-subtle:#eef1fc;--color-bg-positive-subtle:#e6f4ee;--color-bg-disabled:#f0f0f2;--color-border-positive:#0b7a4b;--color-border-secondary:#d6d9e0;--color-icon-positive:#0b7a4b;--color-focus-ring-error:#b0222a}
+@keyframes fx-enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes fx-msg{from{opacity:0;transform:translateY(-4px)}}
+@keyframes fx-pop{from{opacity:0;transform:scale(.6)}}
+main{animation:fx-enter .42s cubic-bezier(.2,.7,.2,1)}
+aside{animation:fx-fade .6s ease-out;view-transition-name:painel}
+.fx-msg{animation:fx-msg .22s ease-out}
+.fx-pop{animation:fx-pop .2s ease-out}
+input:not([type=checkbox]){transition:border-color .18s ease,box-shadow .18s ease,color .18s ease,background-color .18s ease}
+input:not([type=checkbox]):not([aria-invalid=true]):focus{border-color:var(--color-border-brand)!important;box-shadow:0 0 0 1px var(--color-border-brand)!important;color:var(--color-text-brand-primary)!important}
+input:not([type=checkbox]):focus-visible{outline:none}
+input[data-state=ok]:not(:focus){border-color:var(--color-border-positive)!important;box-shadow:0 0 0 1px var(--color-border-positive)!important}
+input[aria-invalid=true]{border-color:var(--color-border-negative)!important;box-shadow:0 0 0 1px var(--color-border-negative)!important;color:var(--color-text-negative)!important}
+input:disabled{background:var(--color-bg-disabled)!important;border-color:var(--color-border-secondary)!important;color:var(--color-text-tertiary)!important;cursor:not-allowed}
+a,button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+a:active,button:active{transform:translateY(1px)}
+.fx-tip:hover{background:var(--color-bg-brand-subtle)!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fx-out .18s ease-in both}
+::view-transition-new(root){animation:fx-enter .36s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/*resp-login*/.r-mhead{display:none}@media (max-width: 900px){aside[style*="flex: 0 1 520px"]{display:none!important}.r-mhead{display:flex;flex:1 0 100%;height:56px;align-items:center;justify-content:center;background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-secondary)}.r-mhead img{height:32px;width:auto;display:block}section[style*="flex: 1 1 500px"]{flex-basis:100%!important;padding:0 24px!important}section[style*="flex: 1 1 500px"]>main{padding-top:24px!important;margin-top:0!important}}@media (max-width: 600px){section[style*="flex: 1 1 500px"]{padding:0 16px!important}[style*="padding: 24px 24px 20px"][style*="border-radius: 16px"]{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}[role="dialog"]{border-radius:12px!important}h1{font-size:22px!important;line-height:28px!important}main p{font-size:14px!important;line-height:20px!important}main [style*="margin-top: 24px"]{margin-top:16px!important}}/*/resp-login*/</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-template">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Figtree, system-ui, sans-serif; color: var(--color-text-label-default); background: var(--color-bg-primary)"><!--resp-head--><div class="r-mhead"><a href="Main.html" style="display:flex"><img src="images/logo-sebrae-azul.png" alt="Sebrae, ir para a página inicial" width="70" height="32"></a></div><!--/resp-head-->
+  <aside style="flex: 0 1 520px; min-height: 480px; position: relative; overflow: hidden; background: #14202C">
+    <img src="{{ story.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ story.pos }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.78) 100%)"></div>
+    <svg aria-hidden="true" viewBox="0 0 520 1024" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <polyline points="456,12 416,204 460,204 444,270 520,270 288,1024" fill="none" stroke="{{ story.line }}" stroke-width="2"></polyline>
+      <polyline points="462,14 422,230 466,230 450,300 522,300 292,1024" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"></polyline>
+    </svg>
+    <a href="Main.html" style="position: absolute; left: 20px; top: 32px; padding: 4px; border-radius: 4px; display: block; line-height: 0"><img src="images/logo-sebrae.png" alt="Sebrae, ir para a página inicial" style="width: 80px; height: auto"></a>
+    <figure style="position: absolute; left: 60px; right: 96px; bottom: 56px; margin: 0; color: #FFFFFF">
+      <blockquote style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; font-style: italic">“{{ story.quote }}”</blockquote>
+      <figcaption style="margin-top: 20px; font-size: 13px; line-height: 17px">{{ story.who }}<br>{{ story.city }}</figcaption>
+    </figure>
+  </aside>
+  <section style="flex: 1 1 500px; min-width: 0; position: relative; overflow: hidden; box-sizing: border-box; padding: 0 24px; display: flex">
+    <svg aria-hidden="true" viewBox="0 0 760 1024" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <path d="M40 0h100l-28 96H0z" fill="#F4F6FB"></path>
+      <path d="M60 56h440l-24 108H30z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M520 56h240v218H448z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M40 200h340l-60 560H0V200z" fill="#F8F9FD"></path>
+      <path d="M560 554h200v130H528z" fill="#F4F6FB"></path>
+      <path d="M640 800h120v164H612z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+    </svg>
+    <main style="position: relative; width: 100%; max-width: 440px; margin: auto; padding: 32px 0">
+      <div style="box-sizing: border-box; background: var(--color-bg-primary); border: 1px solid var(--color-border-secondary); border-radius: 16px; box-shadow: 0 16px 40px rgba(36,51,66,0.12); padding: 24px 24px 20px; display: flex; flex-direction: column">
+        <h1 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--color-text-primary)">Tudo certo! Agora, a nova senha</h1>
+        <p style="margin: 4px 0 0; font-size: 15px; line-height: 20px; color: var(--color-text-label-default)">Ela vale para todas as soluções do Sebrae.</p>
+        <form onSubmit="{{ submit }}" novalidate="" style="margin: 0">
+          <div style="margin-top: 16px">
+            <label for="pw1" style="display: block; font-size: 15px; line-height: 19px; color: var(--color-text-primary)">Nova senha</label>
+            <div style="position: relative; margin-top: 6px"><input id="pw1" ref="{{ ref1 }}" type="{{ t1 }}" autocomplete="new-password" value="{{ v1 }}" onChange="{{ on1 }}" data-state="{{ st1 }}" aria-invalid="{{ inv1 }}" aria-describedby="regras pw1Err" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; padding: 0 12px; font-family: inherit; font-size: 16px; color: var(--color-text-primary); background: var(--color-bg-primary); padding-right: 44px"><button type="button" onClick="{{ eye1 }}" aria-label="Mostrar senha" aria-pressed="{{ s1 }}" style="position: absolute; right: 2px; top: 2px; width: 36px; height: 36px; border: 0; background: none; border-radius: 4px; color: var(--color-icon-brand); display: grid; place-items: center; cursor: pointer"><sc-if value="{{ hid1 }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M21.92,11.6C19.9,6.91,16.1,4,12,4S4.1,6.91,2.08,11.6a1,1,0,0,0,0,.8C4.1,17.09,7.9,20,12,20s7.9-2.91,9.92-7.6A1,1,0,0,0,21.92,11.6ZM12,18c-3.17,0-6.17-2.29-7.9-6C5.83,8.29,8.83,6,12,6s6.17,2.29,7.9,6C18.17,15.71,15.17,18,12,18ZM12,8a4,4,0,1,0,4,4A4,4,0,0,0,12,8Zm0,6a2,2,0,1,1,2-2A2,2,0,0,1,12,14Z"></path></svg></sc-if><sc-if value="{{ vis1 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M10.94,6.08A6.93,6.93,0,0,1,12,6c3.18,0,6.17,2.29,7.91,6a15.23,15.23,0,0,1-.9,1.64,1,1,0,0,0-.16.55,1,1,0,0,0,1.86.5,15.77,15.77,0,0,0,1.21-2.3,1,1,0,0,0,0-.79C19.9,6.91,16.1,4,12,4a7.77,7.77,0,0,0-1.4.12,1,1,0,1,0,.34,2ZM3.71,2.29A1,1,0,0,0,2.29,3.71L5.39,6.8a14.62,14.62,0,0,0-3.31,4.8,1,1,0,0,0,0,.8C4.1,17.09,7.9,20,12,20a9.26,9.26,0,0,0,5.05-1.54l3.24,3.25a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Zm6.36,9.19,2.45,2.45A1.81,1.81,0,0,1,12,14a2,2,0,0,1-2-2A1.81,1.81,0,0,1,10.07,11.48ZM12,18c-3.18,0-6.17-2.29-7.9-6A12.09,12.09,0,0,1,6.8,8.21L8.57,10A4,4,0,0,0,14,15.43L15.59,17A7.24,7.24,0,0,1,12,18Z"></path></svg></sc-if></button></div>
+            <ul id="regras" aria-label="A senha precisa ter" style="list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; line-height: 19px">
+              <sc-for list="{{ rules }}" as="r" hint-placeholder-count="4"><li style="display: flex; gap: 6px; align-items: center; color: {{ r.color }}"><sc-if value="{{ r.ok }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-positive)"><path d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path></svg></sc-if><sc-if value="{{ r.no }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"></path></svg></sc-if><span>{{ r.label }}<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{ r.sr }}</span></span></li></sc-for>
+            </ul>
+            <sc-if value="{{ e1.on }}" hint-placeholder-val="{{ false }}"><p id="pw1Err" class="fx-msg" style="margin: 6px 0 0; font-size: 13px; line-height: 18px; font-style: italic; color: var(--color-text-negative); display: flex; gap: 6px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M12,14a1.25,1.25,0,1,0,1.25,1.25A1.25,1.25,0,0,0,12,14Zm0-1.5a1,1,0,0,0,1-1v-3a1,1,0,0,0-2,0v3A1,1,0,0,0,12,12.5ZM12,2A10,10,0,1,0,22,12,10.01114,10.01114,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8.00917,8.00917,0,0,1,12,20Z"></path></svg><span>{{ e1.text }}</span></p></sc-if>
+          </div>
+          <div style="margin-top: 16px">
+            <label for="pw2" style="display: block; font-size: 15px; line-height: 19px; color: var(--color-text-primary)">Confirme a nova senha</label>
+            <div style="position: relative; margin-top: 6px"><input id="pw2" ref="{{ ref2 }}" type="{{ t2 }}" autocomplete="new-password" value="{{ v2 }}" onChange="{{ on2 }}" data-state="{{ st2 }}" aria-invalid="{{ inv2 }}" aria-describedby="pw2Err" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; padding: 0 12px; font-family: inherit; font-size: 16px; color: var(--color-text-primary); background: var(--color-bg-primary); padding-right: 44px"><button type="button" onClick="{{ eye2 }}" aria-label="Mostrar senha" aria-pressed="{{ s2 }}" style="position: absolute; right: 2px; top: 2px; width: 36px; height: 36px; border: 0; background: none; border-radius: 4px; color: var(--color-icon-brand); display: grid; place-items: center; cursor: pointer"><sc-if value="{{ hid2 }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M21.92,11.6C19.9,6.91,16.1,4,12,4S4.1,6.91,2.08,11.6a1,1,0,0,0,0,.8C4.1,17.09,7.9,20,12,20s7.9-2.91,9.92-7.6A1,1,0,0,0,21.92,11.6ZM12,18c-3.17,0-6.17-2.29-7.9-6C5.83,8.29,8.83,6,12,6s6.17,2.29,7.9,6C18.17,15.71,15.17,18,12,18ZM12,8a4,4,0,1,0,4,4A4,4,0,0,0,12,8Zm0,6a2,2,0,1,1,2-2A2,2,0,0,1,12,14Z"></path></svg></sc-if><sc-if value="{{ vis2 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M10.94,6.08A6.93,6.93,0,0,1,12,6c3.18,0,6.17,2.29,7.91,6a15.23,15.23,0,0,1-.9,1.64,1,1,0,0,0-.16.55,1,1,0,0,0,1.86.5,15.77,15.77,0,0,0,1.21-2.3,1,1,0,0,0,0-.79C19.9,6.91,16.1,4,12,4a7.77,7.77,0,0,0-1.4.12,1,1,0,1,0,.34,2ZM3.71,2.29A1,1,0,0,0,2.29,3.71L5.39,6.8a14.62,14.62,0,0,0-3.31,4.8,1,1,0,0,0,0,.8C4.1,17.09,7.9,20,12,20a9.26,9.26,0,0,0,5.05-1.54l3.24,3.25a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Zm6.36,9.19,2.45,2.45A1.81,1.81,0,0,1,12,14a2,2,0,0,1-2-2A1.81,1.81,0,0,1,10.07,11.48ZM12,18c-3.18,0-6.17-2.29-7.9-6A12.09,12.09,0,0,1,6.8,8.21L8.57,10A4,4,0,0,0,14,15.43L15.59,17A7.24,7.24,0,0,1,12,18Z"></path></svg></sc-if></button></div>
+            
+            <sc-if value="{{ e2.on }}" hint-placeholder-val="{{ false }}"><p id="pw2Err" class="fx-msg" style="margin: 6px 0 0; font-size: 13px; line-height: 18px; font-style: italic; color: var(--color-text-negative); display: flex; gap: 6px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M12,14a1.25,1.25,0,1,0,1.25,1.25A1.25,1.25,0,0,0,12,14Zm0-1.5a1,1,0,0,0,1-1v-3a1,1,0,0,0-2,0v3A1,1,0,0,0,12,12.5ZM12,2A10,10,0,1,0,22,12,10.01114,10.01114,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8.00917,8.00917,0,0,1,12,20Z"></path></svg><span>{{ e2.text }}</span></p></sc-if>
+          </div>
+          <label style="margin-top: 20px; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 20px; color: var(--color-text-primary)"><input type="checkbox" checked="{{ sair }}" onChange="{{ toggleSair }}" style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--color-bg-brand-solid)"><span>Sair da conta nos outros aparelhos<small style="display: block; color: var(--color-text-label-default); font-size: 13px; line-height: 18px">Recomendado se você acha que alguém usou sua senha.</small></span></label>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-if value="{{ ok }}" hint-placeholder-val="{{ false }}"><a href="RecSucesso.html" style="min-height: 40px; padding: 0 20px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--color-bg-brand-solid); box-shadow: 0 2px 6px rgba(42,79,218,0.35); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer">Salvar nova senha</a></sc-if>
+            <sc-if value="{{ notOk }}" hint-placeholder-val="{{ true }}"><button type="submit" style="min-height: 40px; padding: 0 20px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--color-bg-brand-solid); box-shadow: 0 2px 6px rgba(42,79,218,0.35); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer">Salvar nova senha</button></sc-if>
+            <a href="Senha.html" style="min-height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 6px; color: var(--color-text-brand-primary); font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; text-decoration: underline">Cancelar</a>
+          </div>
+        </form>
+        <div style="margin-top: 20px; font-size: 12px; line-height: 16px; color: var(--color-text-label-default)">
+          <p style="margin: 0">Seus dados pessoais, senhas e informações da sua conta são privados.<br>Ninguém do Sebrae os solicitará por telefone ou WhatsApp.<br>Não compartilhe.</p>
+          <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px"><a href="Atendimento.html" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Quer ajuda? Acesse o serviço de atendimento</a><a href="#privacidade" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Privacidade</a></div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1024}}'>
+const STORIES = [{"src": "images/foto-1116432185.jpg", "pos": "center", "quote": "Com a consultoria do Sebrae, minha lavoura de mandioca virou negócio de família!", "who": "José Aparecido Lima - Sítio Boa Raiz", "city": "Cristalina, GO", "line": "#2FA58F"}, {"src": "images/foto-1358503502.jpg", "pos": "center", "quote": "Comecei cortando cabelo na garagem. Hoje tenho minha barbearia!", "who": "Rafael Nunes - Barbearia Navalha Fina", "city": "Recife, PE", "line": "#4CB0C0"}, {"src": "images/foto-1361068373.jpg", "pos": "center", "quote": "Organizei as finanças com um curso gratuito e meus doces viraram empresa!", "who": "Carla Mendes - Doces da Carla", "city": "Belo Horizonte, MG", "line": "#A863C8"}, {"src": "images/foto-1387860665.jpg", "pos": "center", "quote": "Hoje minha empresa é um sucesso! Pretendo expandir meus negócios este ano!", "who": "Helena Prado - Ateliê Barro Vivo", "city": "Cunha, SP", "line": "#A863C8"}, {"src": "images/foto-1854949942.jpg", "pos": "center", "quote": "Graças ao Sebrae, tirei minha cafeteria do papel!", "who": "Mariana Costa - Café da Esquina", "city": "Curitiba, PR", "line": "#4CB0C0"}];
+function pickStory() { /* Foto e história sorteadas a cada tela aberta, sem repetir a última */ let last = NaN; try { last = parseInt(sessionStorage.getItem('amei-foto'), 10); } catch (e) {} let i = Math.floor(Math.random() * STORIES.length); if (STORIES.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (STORIES.length - 1))) % STORIES.length; try { sessionStorage.setItem('amei-foto', String(i)); } catch (e) {} return i; }
+const RULES = [
+  ['Pelo menos 8 caracteres', v => v.length >= 8],
+  ['Letras maiúsculas e minúsculas', v => /[a-z]/.test(v) && /[A-Z]/.test(v)],
+  ['Pelo menos um número', v => /\d/.test(v)],
+  ['Pelo menos um símbolo, como ! @ # $', v => /[^A-Za-z0-9]/.test(v)]
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: pickStory(), v1: '', v2: '', s1: false, s2: false, e1: '', e2: '', sair: true }; }
+  renderVals() {
+    const st = this.state;
+    const falta = RULES.filter(r => !r[1](st.v1)).map(r => r[0].toLowerCase());
+    const ok = true; // protótipo: qualquer senha passa; as regras só orientam
+    const validate = () => {
+      const e1 = !st.v1 ? 'Crie uma senha para continuar.' : (falta.length ? 'Falta: ' + falta.join('; ') + '.' : '');
+      const e2 = e1 ? '' : (!st.v2 ? 'Repita a nova senha para confirmar.' : (st.v2 !== st.v1 ? 'As senhas não são iguais. Digite a mesma senha nos dois campos.' : ''));
+      this.setState({ e1, e2 });
+      if (e1 && this.r1) this.r1.focus(); else if (e2 && this.r2) this.r2.focus();
+    };
+    return {
+      story: STORIES[st.i], ok, notOk: !ok,
+      st1: falta.length === 0 && !st.e1 ? 'ok' : '',
+      st2: !!st.v2 && st.v2 === st.v1 && !st.e2 ? 'ok' : '',
+      rules: RULES.map(r => { const g = r[1](st.v1); return { label: r[0], ok: g, no: !g, color: g ? 'var(--color-text-positive)' : 'var(--color-text-label-default)', sr: g ? ', atendido' : ', ainda não atendido' }; }),
+      v1: st.v1, v2: st.v2,
+      t1: st.s1 ? 'text' : 'password', t2: st.s2 ? 'text' : 'password',
+      s1: st.s1 ? 'true' : 'false', s2: st.s2 ? 'true' : 'false',
+      hid1: !st.s1, vis1: st.s1, hid2: !st.s2, vis2: st.s2,
+      inv1: st.e1 ? 'true' : 'false', inv2: st.e2 ? 'true' : 'false',
+      e1: { on: !!st.e1, text: st.e1 }, e2: { on: !!st.e2, text: st.e2 },
+      ref1: (el) => { this.r1 = el; }, ref2: (el) => { this.r2 = el; },
+      on1: (ev) => this.setState({ v1: ev.target.value, e1: '' }),
+      on2: (ev) => this.setState({ v2: ev.target.value, e2: '' }),
+      sair: st.sair, toggleSair: () => this.setState({ sair: !st.sair }),
+      eye1: () => this.setState({ s1: !st.s1 }), eye2: () => this.setState({ s2: !st.s2 }),
+      submit: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); validate(); }
+    };
+  }
+}
+</script>
+<script src="js/vendor/react.production.min.js"></script>
+<script src="js/vendor/react-dom.production.min.js"></script>
+<script src="js/dc.js"></script>
+</body>
+</html>

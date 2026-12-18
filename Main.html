@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login AMEI: identificação</title>
+<link rel="icon" href="images/logo-sebrae-azul.png">
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{
+--color-text-primary:#243342;
+--color-text-label-default:#525264;
+--color-text-tertiary:#757582;
+--color-text-placeholder:#757582;
+--color-text-brand-primary:#2a4fda;
+--color-text-negative:#b0222a;
+--color-bg-primary:#ffffff;
+--color-bg-brand-solid:#2a4fda;
+--color-border-primary:#757582;
+--color-border-brand:#2a4fda;
+--color-border-negative:#b0222a;
+--color-icon-primary:#757582;
+--color-icon-brand:#2a4fda;
+--color-focus-ring:#2a4fda;
+}
+input::placeholder{color:var(--color-text-placeholder);opacity:1}
+input:focus{border-color:var(--color-border-brand)}
+
+a{color:var(--color-text-brand-primary)}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+/* fx-v1 */
+:root{--color-text-positive:#0b7a4b;--color-bg-brand-subtle:#eef1fc;--color-bg-positive-subtle:#e6f4ee;--color-bg-disabled:#f0f0f2;--color-border-positive:#0b7a4b;--color-border-secondary:#d6d9e0;--color-icon-positive:#0b7a4b;--color-focus-ring-error:#b0222a}
+@keyframes fx-enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes fx-msg{from{opacity:0;transform:translateY(-4px)}}
+@keyframes fx-pop{from{opacity:0;transform:scale(.6)}}
+main{animation:fx-enter .42s cubic-bezier(.2,.7,.2,1)}
+aside{animation:fx-fade .6s ease-out;view-transition-name:painel}
+.fx-msg{animation:fx-msg .22s ease-out}
+.fx-pop{animation:fx-pop .2s ease-out}
+input:not([type=checkbox]){transition:border-color .18s ease,box-shadow .18s ease,color .18s ease,background-color .18s ease}
+input:not([type=checkbox]):not([aria-invalid=true]):focus{border-color:var(--color-border-brand)!important;box-shadow:0 0 0 1px var(--color-border-brand)!important;color:var(--color-text-brand-primary)!important}
+input:not([type=checkbox]):focus-visible{outline:none}
+input[data-state=ok]:not(:focus){border-color:var(--color-border-positive)!important;box-shadow:0 0 0 1px var(--color-border-positive)!important}
+input[aria-invalid=true]{border-color:var(--color-border-negative)!important;box-shadow:0 0 0 1px var(--color-border-negative)!important;color:var(--color-text-negative)!important}
+input:disabled{background:var(--color-bg-disabled)!important;border-color:var(--color-border-secondary)!important;color:var(--color-text-tertiary)!important;cursor:not-allowed}
+a,button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+a:active,button:active{transform:translateY(1px)}
+.fx-tip:hover{background:var(--color-bg-brand-subtle)!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fx-out .18s ease-in both}
+::view-transition-new(root){animation:fx-enter .36s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/*resp-login*/.r-mhead{display:none}@media (max-width: 900px){aside[style*="flex: 0 1 520px"]{display:none!important}.r-mhead{display:flex;flex:1 0 100%;height:56px;align-items:center;justify-content:center;background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-secondary)}.r-mhead img{height:32px;width:auto;display:block}section[style*="flex: 1 1 500px"]{flex-basis:100%!important;padding:0 24px!important}section[style*="flex: 1 1 500px"]>main{padding-top:24px!important;margin-top:0!important}}@media (max-width: 600px){section[style*="flex: 1 1 500px"]{padding:0 16px!important}[style*="padding: 24px 24px 20px"][style*="border-radius: 16px"]{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}[role="dialog"]{border-radius:12px!important}h1{font-size:22px!important;line-height:28px!important}main p{font-size:14px!important;line-height:20px!important}main [style*="margin-top: 24px"]{margin-top:16px!important}}/*/resp-login*/</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-template">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Figtree, system-ui, sans-serif; color: var(--color-text-label-default); background: var(--color-bg-primary)"><!--resp-head--><div class="r-mhead"><a href="Main.html" style="display:flex"><img src="images/logo-sebrae-azul.png" alt="Sebrae, ir para a página inicial" width="70" height="32"></a></div><!--/resp-head-->
+  <aside style="flex: 0 1 520px; min-height: 480px; position: relative; overflow: hidden; background: #14202C">
+    <img src="{{ story.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ story.pos }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.78) 100%)"></div>
+    <svg aria-hidden="true" viewBox="0 0 520 1024" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <polyline points="456,12 416,204 460,204 444,270 520,270 288,1024" fill="none" stroke="{{ story.line }}" stroke-width="2"></polyline>
+      <polyline points="462,14 422,230 466,230 450,300 522,300 292,1024" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"></polyline>
+    </svg>
+    <a href="Main.html" style="position: absolute; left: 20px; top: 32px; padding: 4px; border-radius: 4px; display: block; line-height: 0"><img src="images/logo-sebrae.png" alt="Sebrae, ir para a página inicial" style="width: 80px; height: auto"></a>
+    <figure style="position: absolute; left: 60px; right: 96px; bottom: 56px; margin: 0; color: #FFFFFF">
+      <blockquote style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; font-style: italic">“{{ story.quote }}”</blockquote>
+      <figcaption style="margin-top: 20px; font-size: 13px; line-height: 17px">{{ story.who }}<br>{{ story.city }}</figcaption>
+    </figure>
+  </aside>
+  <section style="flex: 1 1 500px; min-width: 0; box-sizing: border-box; padding: 0 40px; display: flex">
+    <main style="width: 100%; max-width: 408px; margin: auto; padding: 32px 0; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--color-text-primary)">Olá! Acesse sua conta Sebrae</h1>
+      <p style="margin: 2px 0 0; font-size: 15px; line-height: 20px; color: var(--color-text-label-default)">Utilize seu CPF ou e-mail cadastrados ou crie uma conta</p>
+      <form style="margin-top: 24px; padding: 24px 24px 20px; border: 1px solid #E3E3E5; border-radius: 16px; background: #F4F4F4; display: flex; flex-direction: column" onSubmit="{{ submit }}">
+        <label for="identificador" style="font-size: 15px; line-height: 19px; color: var(--color-text-primary)">E-mail ou CPF cadastrado</label>
+        <div style="position: relative; margin-top: 6px"><input id="identificador" value="{{ ident }}" onChange="{{ onIdent }}" onBlur="{{ onBlurId }}" data-state="{{ idSt }}" aria-invalid="{{ idInv }}" aria-describedby="identErr identificadorOk" name="username" type="text" autocomplete="username webauthn" placeholder="Digite aqui" autocapitalize="none" spellcheck="false" style="width: 100%; height: 40px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; padding: 0 12px; font-family: inherit; font-size: 16px; color: var(--color-text-primary); background: var(--color-bg-primary)"><sc-if value="{{ idOk }}" hint-placeholder-val="{{ false }}"><span id="identificadorOk" class="fx-pop" style="position: absolute; right: 10px; top: 10px; color: var(--color-icon-positive); display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Preenchido corretamente</span></span></sc-if></div><sc-if value="{{ idErr.on }}" hint-placeholder-val="{{ false }}"><p id="identErr" class="fx-msg" style="margin: 6px 0 0; font-size: 13px; line-height: 18px; font-style: italic; color: var(--color-text-negative); display: flex; gap: 6px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12,14a1.25,1.25,0,1,0,1.25,1.25A1.25,1.25,0,0,0,12,14Zm0-1.5a1,1,0,0,0,1-1v-3a1,1,0,0,0-2,0v3A1,1,0,0,0,12,12.5ZM12,2A10,10,0,1,0,22,12,10.01114,10.01114,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8.00917,8.00917,0,0,1,12,20Z"></path></svg><span>{{ idErr.text }}</span></p></sc-if>
+        <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <a href="Conta.html" style="height: 40px; box-sizing: border-box; border: 1px solid var(--color-border-brand); border-radius: 4px; background: var(--color-bg-primary); color: var(--color-text-brand-primary); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg>Usar biometria</a>
+          <a href="Senha.html" style="height: 40px; border-radius: 4px; background: var(--color-bg-brand-solid); box-shadow: 0 2px 4px rgba(42,79,218,0.3); color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Avançar</a>
+        </div>
+        <a href="Atendimento.html" style="align-self: flex-start; margin-top: 8px; min-height: 32px; display: flex; align-items: center; font-size: 13px; color: var(--color-text-brand-primary)">Esqueceu seu CPF ou e-mail?</a>
+      </form>
+      <div style="margin-top: 24px; display: flex; align-items: center; gap: 16px">
+        <div style="flex: 1; height: 1px; background: #DBDBDE"></div>
+        <span style="font-size: 13px; color: var(--color-text-label-default)">Se preferir, entre com outras contas:</span>
+        <div style="flex: 1; height: 1px; background: #DBDBDE"></div>
+      </div>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 16px; padding: 0 20px">
+        <a href="Conta.html" style="height: 32px; padding: 0 22px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; background: var(--color-bg-primary); color: var(--color-text-label-default); font-size: 14px; display: flex; align-items: center; gap: 6px; text-decoration: none"><img src="images/gov-br.png" alt="Entrar com gov.br" style="height: 18px; width: auto"></a>
+        <a href="Conta.html" style="height: 32px; padding: 0 10px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; background: var(--color-bg-primary); color: var(--color-text-label-default); font-size: 14px; display: flex; align-items: center; gap: 6px; text-decoration: none"><img src="images/google.png" alt="" style="height: 18px; width: auto">Google</a>
+        <a href="Conta.html" style="height: 32px; padding: 0 10px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; background: var(--color-bg-primary); color: var(--color-text-label-default); font-size: 14px; display: flex; align-items: center; gap: 6px; text-decoration: none"><img src="images/facebook.png" alt="" style="height: 18px; width: auto">Facebook</a>
+      </div>
+      <div style="margin-top: 16px; display: flex; justify-content: center; gap: 16px">
+        <a href="Conta.html" style="height: 32px; padding: 0 10px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; background: var(--color-bg-primary); color: var(--color-text-label-default); font-size: 14px; display: flex; align-items: center; gap: 6px; text-decoration: none"><img src="images/linkedin-alt-solid.png" alt="" style="height: 18px; width: auto">Linkedin</a>
+        <a href="Conta.html" style="height: 32px; padding: 0 10px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 4px; background: var(--color-bg-primary); color: var(--color-text-label-default); font-size: 14px; display: flex; align-items: center; gap: 6px; text-decoration: none"><img src="images/windows.png" alt="" style="height: 18px; width: auto">Windows</a>
+      </div>
+      <div style="margin-top: 20px; height: 72px; position: relative; overflow: hidden; border: 1px solid #E7EAEE; border-radius: 4px; background: #F5F7FA; box-shadow: 0 4px 6px rgba(42,79,218,0.12); display: flex; align-items: center; justify-content: center; gap: 16px">
+        <div aria-hidden="true" style="position: absolute; left: -14px; top: 12px; width: 50px; height: 24px; background: #E0E5F6; transform: skewX(-12deg)"></div>
+        <div aria-hidden="true" style="position: absolute; left: -4px; top: 40px; width: 18px; height: 40px; background: #B3C0F1; transform: skewX(-12deg)"></div>
+        <span style="position: relative; font-size: 16px; font-weight: 600; color: var(--color-text-label-default)">Não tem conta?</span>
+        <a href="Cadastro.html" style="position: relative; height: 40px; padding: 0 10px; border: 2px solid var(--color-text-brand-primary); border-radius: 6px; background: var(--color-bg-primary); color: var(--color-text-brand-primary); font-size: 16px; font-weight: 700; display: flex; align-items: center; text-decoration: none">Crie uma agora!</a>
+      </div>
+      <div style="margin-top: 24px; font-size: 11px; line-height: 13px; color: var(--color-text-label-default)">
+        <p style="margin: 0; font-size: 12px; line-height: 15px">Seus dados pessoais, senhas e informações da sua conta são privados.<br>Ninguém do Sebrae os solicitará por telefone ou WhatsApp.<br>Não compartilhe.</p>
+        <p style="margin: 14px 0 0"><a href="Atendimento.html" style="font-size: 13px; text-decoration: none; color: var(--color-text-brand-primary)">Quer ajuda? Acesse o serviço de atendimento</a></p>
+        <p style="margin: 10px 0 0"><a href="#privacidade" style="font-size: 13px; text-decoration: none; color: var(--color-text-brand-primary)">Privacidade</a></p>
+      </div>
+    </main>
+  </section>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1024}}'>
+const STORIES = [{"src": "images/foto-1116432185.jpg", "pos": "center", "quote": "Com a consultoria do Sebrae, minha lavoura de mandioca virou negócio de família!", "who": "José Aparecido Lima - Sítio Boa Raiz", "city": "Cristalina, GO", "line": "#2FA58F"}, {"src": "images/foto-1358503502.jpg", "pos": "center", "quote": "Comecei cortando cabelo na garagem. Hoje tenho minha barbearia!", "who": "Rafael Nunes - Barbearia Navalha Fina", "city": "Recife, PE", "line": "#4CB0C0"}, {"src": "images/foto-1361068373.jpg", "pos": "center", "quote": "Organizei as finanças com um curso gratuito e meus doces viraram empresa!", "who": "Carla Mendes - Doces da Carla", "city": "Belo Horizonte, MG", "line": "#A863C8"}, {"src": "images/foto-1387860665.jpg", "pos": "center", "quote": "Hoje minha empresa é um sucesso! Pretendo expandir meus negócios este ano!", "who": "Helena Prado - Ateliê Barro Vivo", "city": "Cunha, SP", "line": "#A863C8"}, {"src": "images/foto-1854949942.jpg", "pos": "center", "quote": "Graças ao Sebrae, tirei minha cafeteria do papel!", "who": "Mariana Costa - Café da Esquina", "city": "Curitiba, PR", "line": "#4CB0C0"}];
+function pickStory() { /* Foto e história sorteadas a cada tela aberta, sem repetir a última */ let last = NaN; try { last = parseInt(sessionStorage.getItem('amei-foto'), 10); } catch (e) {} let i = Math.floor(Math.random() * STORIES.length); if (STORIES.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (STORIES.length - 1))) % STORIES.length; try { sessionStorage.setItem('amei-foto', String(i)); } catch (e) {} return i; }
+function cpfOk(d) {
+  if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+  for (const n of [9, 10]) { let s = 0; for (let i = 0; i < n; i++) s += +d[i] * (n + 1 - i); if ((s * 10 % 11) % 10 !== +d[n]) return false; }
+  return true;
+}
+function checkId(v) {
+  if (!v) return 'Digite seu CPF ou e-mail para continuar.';
+  if (/^[\d.\-\s]+$/.test(v)) {
+    const d = v.replace(/\D/g, '');
+    if (d.length !== 11) return 'O CPF tem 11 números. Você digitou ' + d.length + '.';
+    if (!cpfOk(d)) return 'Esse CPF não é válido. Confira se algum número ficou trocado.';
+    return '';
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Confira o e-mail. Ele precisa ter @ e um domínio, por exemplo: nome@email.com';
+  return '';
+}
+function mask(v) {
+  // Só números (com ou sem pontos e traço): é CPF. Máximo de 11 números, formato 000.000.000-00. Com letra ou @: é e-mail, fica livre.
+  if (!/^[\d.\-\s]*$/.test(v)) return v;
+  const d = v.replace(/\D/g, '').slice(0, 11);
+  if (d.length > 9) return d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6, 9) + '-' + d.slice(9);
+  if (d.length > 6) return d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6);
+  if (d.length > 3) return d.slice(0, 3) + '.' + d.slice(3);
+  return d;
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: pickStory(), shown: false, ident: '', touched: false, err: '' }; }
+  renderVals() {
+    const shown = !!this.state.shown;
+    return {
+      story: STORIES[this.state.i],
+      ident: this.state.ident,
+      onIdent: (ev) => this.setState({ ident: mask(ev.target.value), err: '' }),
+      onBlurId: () => { const v = (this.state.ident || '').trim(); this.setState({ touched: true, err: v ? checkId(v) : '' }); },
+      idOk: !!this.state.touched && !this.state.err && !!this.state.ident.trim() && !checkId(this.state.ident.trim()),
+      idSt: (!!this.state.touched && !this.state.err && !!this.state.ident.trim() && !checkId(this.state.ident.trim())) ? 'ok' : '',
+      idInv: this.state.err ? 'true' : 'false', idErr: { on: !!this.state.err, text: this.state.err },
+      shown: shown ? 'true' : 'false',
+      inputType: shown ? 'text' : 'password',
+      toggle: () => this.setState({ shown: !shown }),
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+<script src="js/vendor/react.production.min.js"></script>
+<script src="js/vendor/react-dom.production.min.js"></script>
+<script src="js/dc.js"></script>
+</body>
+</html>

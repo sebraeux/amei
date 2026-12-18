@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperação de senha: reconhecimento facial</title>
+<link rel="icon" href="images/logo-sebrae-azul.png">
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{
+--color-text-primary:#243342;
+--color-text-label-default:#525264;
+--color-text-tertiary:#757582;
+--color-text-placeholder:#757582;
+--color-text-brand-primary:#2a4fda;
+--color-text-negative:#b0222a;
+--color-text-positive:#0b7a4b;
+--color-bg-primary:#ffffff;
+--color-bg-brand-solid:#2a4fda;
+--color-bg-brand-subtle:#eef1fc;
+--color-bg-negative-subtle:#fdf1f1;
+--color-bg-positive-subtle:#e6f4ee;
+--color-bg-disabled:#f0f0f2;
+--color-border-primary:#757582;
+--color-border-brand:#2a4fda;
+--color-border-negative:#b0222a;
+--color-border-positive:#0b7a4b;
+--color-border-secondary:#d6d9e0;
+--color-icon-primary:#757582;
+--color-icon-brand:#2a4fda;
+--color-icon-positive:#0b7a4b;
+--color-focus-ring:#2a4fda;
+--color-focus-ring-error:#b0222a;
+}
+input::placeholder{color:var(--color-text-placeholder);opacity:1}
+input:focus{border-color:var(--color-border-brand);box-shadow:0 0 0 1px var(--color-border-brand)}
+input[aria-invalid=true]{border-color:var(--color-border-negative);box-shadow:0 0 0 1px var(--color-border-negative)}
+a{color:var(--color-text-brand-primary)}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+input[aria-invalid=true]:focus-visible{outline-color:var(--color-focus-ring-error)}
+.opt:hover{border-color:var(--color-border-brand);background:var(--color-bg-brand-subtle)}
+h1:focus{outline:none}
+/* fx-v1 */
+:root{--color-text-positive:#0b7a4b;--color-bg-brand-subtle:#eef1fc;--color-bg-positive-subtle:#e6f4ee;--color-bg-disabled:#f0f0f2;--color-border-positive:#0b7a4b;--color-border-secondary:#d6d9e0;--color-icon-positive:#0b7a4b;--color-focus-ring-error:#b0222a}
+@keyframes fx-enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes fx-msg{from{opacity:0;transform:translateY(-4px)}}
+@keyframes fx-pop{from{opacity:0;transform:scale(.6)}}
+main{animation:fx-enter .42s cubic-bezier(.2,.7,.2,1)}
+aside{animation:fx-fade .6s ease-out;view-transition-name:painel}
+.fx-msg{animation:fx-msg .22s ease-out}
+.fx-pop{animation:fx-pop .2s ease-out}
+input:not([type=checkbox]){transition:border-color .18s ease,box-shadow .18s ease,color .18s ease,background-color .18s ease}
+input:not([type=checkbox]):not([aria-invalid=true]):focus{border-color:var(--color-border-brand)!important;box-shadow:0 0 0 1px var(--color-border-brand)!important;color:var(--color-text-brand-primary)!important}
+input:not([type=checkbox]):focus-visible{outline:none}
+input[data-state=ok]:not(:focus){border-color:var(--color-border-positive)!important;box-shadow:0 0 0 1px var(--color-border-positive)!important}
+input[aria-invalid=true]{border-color:var(--color-border-negative)!important;box-shadow:0 0 0 1px var(--color-border-negative)!important;color:var(--color-text-negative)!important}
+input:disabled{background:var(--color-bg-disabled)!important;border-color:var(--color-border-secondary)!important;color:var(--color-text-tertiary)!important;cursor:not-allowed}
+a,button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+a:active,button:active{transform:translateY(1px)}
+.fx-tip:hover{background:var(--color-bg-brand-subtle)!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fx-out .18s ease-in both}
+::view-transition-new(root){animation:fx-enter .36s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/*resp-login*/.r-mhead{display:none}@media (max-width: 900px){aside[style*="flex: 0 1 520px"]{display:none!important}.r-mhead{display:flex;flex:1 0 100%;height:56px;align-items:center;justify-content:center;background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-secondary)}.r-mhead img{height:32px;width:auto;display:block}section[style*="flex: 1 1 500px"]{flex-basis:100%!important;padding:0 24px!important}section[style*="flex: 1 1 500px"]>main{padding-top:24px!important;margin-top:0!important}}@media (max-width: 600px){section[style*="flex: 1 1 500px"]{padding:0 16px!important}[style*="padding: 24px 24px 20px"][style*="border-radius: 16px"]{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}[role="dialog"]{border-radius:12px!important}h1{font-size:22px!important;line-height:28px!important}main p{font-size:14px!important;line-height:20px!important}main [style*="margin-top: 24px"]{margin-top:16px!important}}/*/resp-login*/</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-template">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Figtree, system-ui, sans-serif; color: var(--color-text-label-default); background: var(--color-bg-primary)"><!--resp-head--><div class="r-mhead"><a href="Main.html" style="display:flex"><img src="images/logo-sebrae-azul.png" alt="Sebrae, ir para a página inicial" width="70" height="32"></a></div><!--/resp-head-->
+  <aside style="flex: 0 1 520px; min-height: 480px; position: relative; overflow: hidden; background: #14202C">
+    <img src="{{ story.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ story.pos }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.78) 100%)"></div>
+    <svg aria-hidden="true" viewBox="0 0 520 1024" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <polyline points="456,12 416,204 460,204 444,270 520,270 288,1024" fill="none" stroke="{{ story.line }}" stroke-width="2"></polyline>
+      <polyline points="462,14 422,230 466,230 450,300 522,300 292,1024" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"></polyline>
+    </svg>
+    <a href="Main.html" style="position: absolute; left: 20px; top: 32px; padding: 4px; border-radius: 4px; display: block; line-height: 0"><img src="images/logo-sebrae.png" alt="Sebrae, ir para a página inicial" style="width: 80px; height: auto"></a>
+    <figure style="position: absolute; left: 60px; right: 96px; bottom: 56px; margin: 0; color: #FFFFFF">
+      <blockquote style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; font-style: italic">“{{ story.quote }}”</blockquote>
+      <figcaption style="margin-top: 20px; font-size: 13px; line-height: 17px">{{ story.who }}<br>{{ story.city }}</figcaption>
+    </figure>
+  </aside>
+  <section style="flex: 1 1 500px; min-width: 0; position: relative; overflow: hidden; box-sizing: border-box; padding: 0 24px; display: flex">
+    <svg aria-hidden="true" viewBox="0 0 760 1024" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <path d="M40 0h100l-28 96H0z" fill="#F4F6FB"></path>
+      <path d="M60 56h440l-24 108H30z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M520 56h240v218H448z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M40 200h340l-60 560H0V200z" fill="#F8F9FD"></path>
+      <path d="M560 554h200v130H528z" fill="#F4F6FB"></path>
+      <path d="M640 800h120v164H612z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+    </svg>
+    <main style="position: relative; width: 100%; max-width: 440px; margin: auto; padding: 32px 0">
+      <div style="box-sizing: border-box; background: var(--color-bg-primary); border: 1px solid var(--color-border-secondary); border-radius: 16px; box-shadow: 0 16px 40px rgba(36,51,66,0.12); padding: 24px 24px 20px; display: flex; flex-direction: column">
+        <a href="RecCanal.html" style="font-size: 15px; font-weight: 600; color: var(--color-text-brand-primary); min-height: 32px; display: inline-flex; align-items: center; gap: 6px; margin: -8px 0 12px; font-size: 14px; font-weight: 500; align-self: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M11.29,12l3.54-3.54a1,1,0,0,0,0-1.41,1,1,0,0,0-1.42,0L9.17,11.29a1,1,0,0,0,0,1.42L13.41,17a1,1,0,0,0,.71.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41Z"></path></svg>Escolher outro canal</a>
+        <div style="position: relative; margin-bottom: 20px">
+          <div aria-hidden="true" style="position: absolute; top: 13px; left: 16.66%; right: 50%; height: 2px; background: var(--color-border-positive)"></div>
+          <div aria-hidden="true" style="position: absolute; top: 13px; left: 50%; right: 16.66%; height: 2px; background: var(--color-border-brand)"></div>
+          <ol aria-label="Etapas da recuperação de senha" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 13px">
+            <li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-positive); font-weight: 400"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-positive); background: var(--color-bg-primary); display: grid; place-items: center; color: var(--color-icon-positive)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path></svg></span><span>Identificação<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, concluída, 1 de 3</span></span></li><li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-positive); font-weight: 400"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-positive); background: var(--color-bg-primary); display: grid; place-items: center; color: var(--color-icon-positive)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path></svg></span><span>Escolha o canal<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, concluída, 2 de 3</span></span></li><li aria-current="step" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-brand-primary); font-weight: 700"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-brand); background: var(--color-bg-primary); display: grid; place-items: center; font-size: 13px; color: var(--color-text-brand-primary)">3</span><span>Confirme<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, etapa atual, 3 de 3</span></span></li>
+          </ol>
+        </div>
+        <h1 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--color-text-primary)">Confirme com uma selfie</h1>
+        <p style="margin: 4px 0 0; font-size: 15px; line-height: 20px; color: var(--color-text-label-default)">Vamos comparar seu rosto com a foto do seu documento. Leva cerca de 2 minutos.</p>
+        <p style="margin: 16px 0 0; font-size: 15px; font-weight: 600; color: var(--color-text-primary)">Antes de começar, tenha em mãos:</p>
+        <ul style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 20px"><span aria-hidden="true" style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--color-bg-brand-subtle); color: var(--color-text-brand-primary); font-weight: 700; font-size: 14px; display: grid; place-items: center">1</span><span>Seu <b>RG ou CNH</b>, fora do plástico. Pode ser a CNH digital.</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 20px"><span aria-hidden="true" style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--color-bg-brand-subtle); color: var(--color-text-brand-primary); font-weight: 700; font-size: 14px; display: grid; place-items: center">2</span><span>Um lugar <b>bem iluminado</b>, com luz de frente para o rosto.</span></li><li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 20px"><span aria-hidden="true" style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--color-bg-brand-subtle); color: var(--color-text-brand-primary); font-weight: 700; font-size: 14px; display: grid; place-items: center">3</span><span>O rosto livre: sem óculos escuros, boné ou máscara.</span></li></ul>
+        <p style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: var(--color-text-label-default); margin-top: 16px">Usamos as imagens só para confirmar sua identidade. Elas não ficam salvas no seu perfil.</p>
+        <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{ start }}" style="min-height: 40px; padding: 0 20px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--color-bg-brand-solid); box-shadow: 0 2px 6px rgba(42,79,218,0.35); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M3,9A1,1,0,0,0,4,8V5A1,1,0,0,1,5,4H8A1,1,0,0,0,8,2H5A3,3,0,0,0,2,5V8A1,1,0,0,0,3,9ZM8,20H5a1,1,0,0,1-1-1V16a1,1,0,0,0-2,0v3a3,3,0,0,0,3,3H8a1,1,0,0,0,0-2ZM12,8a4,4,0,1,0,4,4A4,4,0,0,0,12,8Zm0,6a2,2,0,1,1,2-2A2,2,0,0,1,12,14ZM19,2H16a1,1,0,0,0,0,2h3a1,1,0,0,1,1,1V8a1,1,0,0,0,2,0V5A3,3,0,0,0,19,2Zm2,13a1,1,0,0,0-1,1v3a1,1,0,0,1-1,1H16a1,1,0,0,0,0,2h3a3,3,0,0,0,3-3V16A1,1,0,0,0,21,15Z"></path></svg>Começar</button><a href="Senha.html" style="min-height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 6px; color: var(--color-text-brand-primary); font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; text-decoration: underline">Cancelar</a></div></sc-if>
+        <sc-if value="{{ running }}" hint-placeholder-val="{{ false }}">
+          <div role="progressbar" aria-label="Validando sua identidade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p }}" style="margin-top: 16px; height: 8px; border-radius: 4px; background: var(--color-bg-disabled); overflow: hidden"><div style="height: 100%; width: {{ pw }}; background: var(--color-bg-brand-solid)"></div></div>
+          <p aria-live="polite" style="margin: 8px 0 0; font-size: 13px">{{ msg }}</p>
+        </sc-if>
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="margin-top: 16px; padding: 14px 16px; border-radius: 8px; background: var(--color-bg-positive-subtle); display: flex; gap: 10px; align-items: center; color: var(--color-text-positive); font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M14.72,8.79l-4.29,4.3L8.78,11.44a1,1,0,1,0-1.41,1.41l2.35,2.36a1,1,0,0,0,.71.29,1,1,0,0,0,.7-.29l5-5a1,1,0,0,0,0-1.42A1,1,0,0,0,14.72,8.79ZM12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z"></path></svg>Identidade confirmada!</div>
+          <div style="margin-top: 16px; display: flex"><a href="RecNovaSenha.html" style="min-height: 40px; padding: 0 20px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--color-bg-brand-solid); box-shadow: 0 2px 6px rgba(42,79,218,0.35); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer">Criar nova senha</a></div>
+        </sc-if>
+        <div style="margin-top: 20px; font-size: 12px; line-height: 16px; color: var(--color-text-label-default)">
+          <p style="margin: 0">Seus dados pessoais, senhas e informações da sua conta são privados.<br>Ninguém do Sebrae os solicitará por telefone ou WhatsApp.<br>Não compartilhe.</p>
+          <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px"><a href="Atendimento.html" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Quer ajuda? Acesse o serviço de atendimento</a><a href="#privacidade" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Privacidade</a></div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1024}}'>
+const STORIES = [{"src": "images/foto-1116432185.jpg", "pos": "center", "quote": "Com a consultoria do Sebrae, minha lavoura de mandioca virou negócio de família!", "who": "José Aparecido Lima - Sítio Boa Raiz", "city": "Cristalina, GO", "line": "#2FA58F"}, {"src": "images/foto-1358503502.jpg", "pos": "center", "quote": "Comecei cortando cabelo na garagem. Hoje tenho minha barbearia!", "who": "Rafael Nunes - Barbearia Navalha Fina", "city": "Recife, PE", "line": "#4CB0C0"}, {"src": "images/foto-1361068373.jpg", "pos": "center", "quote": "Organizei as finanças com um curso gratuito e meus doces viraram empresa!", "who": "Carla Mendes - Doces da Carla", "city": "Belo Horizonte, MG", "line": "#A863C8"}, {"src": "images/foto-1387860665.jpg", "pos": "center", "quote": "Hoje minha empresa é um sucesso! Pretendo expandir meus negócios este ano!", "who": "Helena Prado - Ateliê Barro Vivo", "city": "Cunha, SP", "line": "#A863C8"}, {"src": "images/foto-1854949942.jpg", "pos": "center", "quote": "Graças ao Sebrae, tirei minha cafeteria do papel!", "who": "Mariana Costa - Café da Esquina", "city": "Curitiba, PR", "line": "#4CB0C0"}];
+function pickStory() { /* Foto e história sorteadas a cada tela aberta, sem repetir a última */ let last = NaN; try { last = parseInt(sessionStorage.getItem('amei-foto'), 10); } catch (e) {} let i = Math.floor(Math.random() * STORIES.length); if (STORIES.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (STORIES.length - 1))) % STORIES.length; try { sessionStorage.setItem('amei-foto', String(i)); } catch (e) {} return i; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: pickStory(), p: -1 }; }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const p = this.state.p, msgs = ['Lendo o documento…', 'Comparando com a selfie…', 'Quase lá…', 'Quase lá…'];
+    return {
+      story: STORIES[this.state.i],
+      idle: p < 0, running: p >= 0 && p < 100, done: p >= 100,
+      p: Math.max(p, 0), pw: Math.max(p, 0) + '%', msg: msgs[Math.min(Math.floor(Math.max(p, 0) / 25), 3)],
+      start: () => { this.setState({ p: 0 }); this.t = setInterval(() => { const n = this.state.p + 25; this.setState({ p: n }); if (n >= 100) clearInterval(this.t); }, 700); }
+    };
+  }
+}
+</script>
+<script src="js/vendor/react.production.min.js"></script>
+<script src="js/vendor/react-dom.production.min.js"></script>
+<script src="js/dc.js"></script>
+</body>
+</html>

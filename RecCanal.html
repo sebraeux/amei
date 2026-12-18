@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperação de senha: escolha do canal</title>
+<link rel="icon" href="images/logo-sebrae-azul.png">
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{
+--color-text-primary:#243342;
+--color-text-label-default:#525264;
+--color-text-tertiary:#757582;
+--color-text-placeholder:#757582;
+--color-text-brand-primary:#2a4fda;
+--color-text-negative:#b0222a;
+--color-text-positive:#0b7a4b;
+--color-bg-primary:#ffffff;
+--color-bg-brand-solid:#2a4fda;
+--color-bg-brand-subtle:#eef1fc;
+--color-bg-negative-subtle:#fdf1f1;
+--color-bg-positive-subtle:#e6f4ee;
+--color-bg-disabled:#f0f0f2;
+--color-border-primary:#757582;
+--color-border-brand:#2a4fda;
+--color-border-negative:#b0222a;
+--color-border-positive:#0b7a4b;
+--color-border-secondary:#d6d9e0;
+--color-icon-primary:#757582;
+--color-icon-brand:#2a4fda;
+--color-icon-positive:#0b7a4b;
+--color-focus-ring:#2a4fda;
+--color-focus-ring-error:#b0222a;
+}
+input::placeholder{color:var(--color-text-placeholder);opacity:1}
+input:focus{border-color:var(--color-border-brand);box-shadow:0 0 0 1px var(--color-border-brand)}
+input[aria-invalid=true]{border-color:var(--color-border-negative);box-shadow:0 0 0 1px var(--color-border-negative)}
+a{color:var(--color-text-brand-primary)}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+input[aria-invalid=true]:focus-visible{outline-color:var(--color-focus-ring-error)}
+.opt:hover{border-color:var(--color-border-brand);background:var(--color-bg-brand-subtle)}
+h1:focus{outline:none}
+/* fx-v1 */
+:root{--color-text-positive:#0b7a4b;--color-bg-brand-subtle:#eef1fc;--color-bg-positive-subtle:#e6f4ee;--color-bg-disabled:#f0f0f2;--color-border-positive:#0b7a4b;--color-border-secondary:#d6d9e0;--color-icon-positive:#0b7a4b;--color-focus-ring-error:#b0222a}
+@keyframes fx-enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes fx-msg{from{opacity:0;transform:translateY(-4px)}}
+@keyframes fx-pop{from{opacity:0;transform:scale(.6)}}
+main{animation:fx-enter .42s cubic-bezier(.2,.7,.2,1)}
+aside{animation:fx-fade .6s ease-out;view-transition-name:painel}
+.fx-msg{animation:fx-msg .22s ease-out}
+.fx-pop{animation:fx-pop .2s ease-out}
+input:not([type=checkbox]){transition:border-color .18s ease,box-shadow .18s ease,color .18s ease,background-color .18s ease}
+input:not([type=checkbox]):not([aria-invalid=true]):focus{border-color:var(--color-border-brand)!important;box-shadow:0 0 0 1px var(--color-border-brand)!important;color:var(--color-text-brand-primary)!important}
+input:not([type=checkbox]):focus-visible{outline:none}
+input[data-state=ok]:not(:focus){border-color:var(--color-border-positive)!important;box-shadow:0 0 0 1px var(--color-border-positive)!important}
+input[aria-invalid=true]{border-color:var(--color-border-negative)!important;box-shadow:0 0 0 1px var(--color-border-negative)!important;color:var(--color-text-negative)!important}
+input:disabled{background:var(--color-bg-disabled)!important;border-color:var(--color-border-secondary)!important;color:var(--color-text-tertiary)!important;cursor:not-allowed}
+a,button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+a:active,button:active{transform:translateY(1px)}
+.fx-tip:hover{background:var(--color-bg-brand-subtle)!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fx-out .18s ease-in both}
+::view-transition-new(root){animation:fx-enter .36s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/*resp-login*/.r-mhead{display:none}@media (max-width: 900px){aside[style*="flex: 0 1 520px"]{display:none!important}.r-mhead{display:flex;flex:1 0 100%;height:56px;align-items:center;justify-content:center;background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-secondary)}.r-mhead img{height:32px;width:auto;display:block}section[style*="flex: 1 1 500px"]{flex-basis:100%!important;padding:0 24px!important}section[style*="flex: 1 1 500px"]>main{padding-top:24px!important;margin-top:0!important}}@media (max-width: 600px){section[style*="flex: 1 1 500px"]{padding:0 16px!important}[style*="padding: 24px 24px 20px"][style*="border-radius: 16px"]{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}[role="dialog"]{border-radius:12px!important}h1{font-size:22px!important;line-height:28px!important}main p{font-size:14px!important;line-height:20px!important}main [style*="margin-top: 24px"]{margin-top:16px!important}}/*/resp-login*/</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-template">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Figtree, system-ui, sans-serif; color: var(--color-text-label-default); background: var(--color-bg-primary)"><!--resp-head--><div class="r-mhead"><a href="Main.html" style="display:flex"><img src="images/logo-sebrae-azul.png" alt="Sebrae, ir para a página inicial" width="70" height="32"></a></div><!--/resp-head-->
+  <aside style="flex: 0 1 520px; min-height: 480px; position: relative; overflow: hidden; background: #14202C">
+    <img src="{{ story.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ story.pos }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.78) 100%)"></div>
+    <svg aria-hidden="true" viewBox="0 0 520 1024" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <polyline points="456,12 416,204 460,204 444,270 520,270 288,1024" fill="none" stroke="{{ story.line }}" stroke-width="2"></polyline>
+      <polyline points="462,14 422,230 466,230 450,300 522,300 292,1024" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"></polyline>
+    </svg>
+    <a href="Main.html" style="position: absolute; left: 20px; top: 32px; padding: 4px; border-radius: 4px; display: block; line-height: 0"><img src="images/logo-sebrae.png" alt="Sebrae, ir para a página inicial" style="width: 80px; height: auto"></a>
+    <figure style="position: absolute; left: 60px; right: 96px; bottom: 56px; margin: 0; color: #FFFFFF">
+      <blockquote style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; font-style: italic">“{{ story.quote }}”</blockquote>
+      <figcaption style="margin-top: 20px; font-size: 13px; line-height: 17px">{{ story.who }}<br>{{ story.city }}</figcaption>
+    </figure>
+  </aside>
+  <section style="flex: 1 1 500px; min-width: 0; position: relative; overflow: hidden; box-sizing: border-box; padding: 0 24px; display: flex">
+    <svg aria-hidden="true" viewBox="0 0 760 1024" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <path d="M40 0h100l-28 96H0z" fill="#F4F6FB"></path>
+      <path d="M60 56h440l-24 108H30z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M520 56h240v218H448z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M40 200h340l-60 560H0V200z" fill="#F8F9FD"></path>
+      <path d="M560 554h200v130H528z" fill="#F4F6FB"></path>
+      <path d="M640 800h120v164H612z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+    </svg>
+    <main style="position: relative; width: 100%; max-width: 440px; margin: auto; padding: 32px 0">
+      <div style="box-sizing: border-box; background: var(--color-bg-primary); border: 1px solid var(--color-border-secondary); border-radius: 16px; box-shadow: 0 16px 40px rgba(36,51,66,0.12); padding: 24px 24px 20px; display: flex; flex-direction: column">
+        <a href="Recuperacao.html" style="font-size: 15px; font-weight: 600; color: var(--color-text-brand-primary); min-height: 32px; display: inline-flex; align-items: center; gap: 6px; margin: -8px 0 12px; font-size: 14px; font-weight: 500; align-self: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M11.29,12l3.54-3.54a1,1,0,0,0,0-1.41,1,1,0,0,0-1.42,0L9.17,11.29a1,1,0,0,0,0,1.42L13.41,17a1,1,0,0,0,.71.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41Z"></path></svg>Trocar CPF ou e-mail</a>
+        <div style="position: relative; margin-bottom: 20px">
+          <div aria-hidden="true" style="position: absolute; top: 13px; left: 16.66%; right: 50%; height: 2px; background: var(--color-border-brand)"></div>
+          <div aria-hidden="true" style="position: absolute; top: 13px; left: 50%; right: 16.66%; height: 2px; background: var(--color-border-secondary)"></div>
+          <ol aria-label="Etapas da recuperação de senha" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 13px">
+            <li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-positive); font-weight: 400"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-positive); background: var(--color-bg-primary); display: grid; place-items: center; color: var(--color-icon-positive)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path></svg></span><span>Identificação<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, concluída, 1 de 3</span></span></li><li aria-current="step" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-brand-primary); font-weight: 700"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-brand); background: var(--color-bg-primary); display: grid; place-items: center; font-size: 13px; color: var(--color-text-brand-primary)">2</span><span>Escolha o canal<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, etapa atual, 2 de 3</span></span></li><li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-label-default); font-weight: 400"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-primary); background: var(--color-bg-primary); display: grid; place-items: center; font-size: 13px">3</span><span>Confirme<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, 3 de 3</span></span></li>
+          </ol>
+        </div>
+        <h1 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--color-text-primary)">Precisamos confirmar que é você</h1>
+        <p style="margin: 4px 0 0; font-size: 15px; line-height: 20px; color: var(--color-text-label-default)">Escolha onde quer receber a confirmação para criar a nova senha:</p>
+        <ul style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <li><a class="opt" href="RecEmail.html" style="width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 8px; background: var(--color-bg-primary); padding: 8px 12px; display: flex; align-items: center; gap: 14px; text-align: left; color: var(--color-text-label-default); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M19,4H5A3,3,0,0,0,2,7V17a3,3,0,0,0,3,3H19a3,3,0,0,0,3-3V7A3,3,0,0,0,19,4Zm-.41,2-5.88,5.88a1,1,0,0,1-1.42,0L5.41,6ZM20,17a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V7.41l5.88,5.88a3,3,0,0,0,4.24,0L20,7.41Z"></path></svg><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; color: var(--color-text-primary)">Por e-mail</strong><small style="font-size: 14px; line-height: 19px"><span aria-hidden="true">ma•••••@gm•••.com</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">e-mail que começa com m a, no domínio g m</span></small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M14.83,11.29,10.59,7.05a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41L12.71,12,9.17,15.54a1,1,0,0,0,0,1.41,1,1,0,0,0,.71.29,1,1,0,0,0,.71-.29l4.24-4.24A1,1,0,0,0,14.83,11.29Z"></path></svg></a></li>
+          <li><a class="opt" href="RecCodigo.html" style="width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 8px; background: var(--color-bg-primary); padding: 8px 12px; display: flex; align-items: center; gap: 14px; text-align: left; color: var(--color-text-label-default); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M12.71,16.29l-.15-.12a.76.76,0,0,0-.18-.09L12.2,16a1,1,0,0,0-.91.27,1.15,1.15,0,0,0-.21.33,1,1,0,0,0,1.3,1.31,1.46,1.46,0,0,0,.33-.22,1,1,0,0,0,.21-1.09A1,1,0,0,0,12.71,16.29ZM16,2H8A3,3,0,0,0,5,5V19a3,3,0,0,0,3,3h8a3,3,0,0,0,3-3V5A3,3,0,0,0,16,2Zm1,17a1,1,0,0,1-1,1H8a1,1,0,0,1-1-1V5A1,1,0,0,1,8,4h8a1,1,0,0,1,1,1Z"></path></svg><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; color: var(--color-text-primary)">Por mensagem de texto (SMS)</strong><small style="font-size: 14px; line-height: 19px"><span aria-hidden="true">(61) 9 ••••-1234</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">celular com final 1234</span></small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M14.83,11.29,10.59,7.05a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41L12.71,12,9.17,15.54a1,1,0,0,0,0,1.41,1,1,0,0,0,.71.29,1,1,0,0,0,.71-.29l4.24-4.24A1,1,0,0,0,14.83,11.29Z"></path></svg></a></li>
+          <li><a class="opt" href="RecCodigo.html" style="width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 8px; background: var(--color-bg-primary); padding: 8px 12px; display: flex; align-items: center; gap: 14px; text-align: left; color: var(--color-text-label-default); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M16.6 14c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.5-.5-1-1.1-1.4-1.7-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.1.1-.3 0-.4-.1-.1-.6-1.3-.8-1.8-.1-.7-.3-.7-.5-.7h-.5c-.2 0-.5.2-.6.3-.6.6-.9 1.3-.9 2.1.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .2 1.6.1.7-.1 1.3-.6 1.7-1.2.2-.4.2-.8.1-1.2l-.4-.2m2.5-9.1C15.2 1 8.9 1 5 4.9c-3.2 3.2-3.8 8.1-1.6 12L2 22l5.3-1.4c1.5.8 3.1 1.2 4.7 1.2 5.5 0 9.9-4.4 9.9-9.9.1-2.6-1-5.1-2.8-7m-2.7 14c-1.3.8-2.8 1.3-4.4 1.3-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-2.4-4-1.2-9 2.7-11.5S16.6 3.7 19 7.5c2.4 3.9 1.3 9-2.6 11.4"></path></svg><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; color: var(--color-text-primary)">Por mensagem no WhatsApp</strong><small style="font-size: 14px; line-height: 19px"><span aria-hidden="true">(61) 9 ••••-1234</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">celular com final 1234</span></small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M14.83,11.29,10.59,7.05a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41L12.71,12,9.17,15.54a1,1,0,0,0,0,1.41,1,1,0,0,0,.71.29,1,1,0,0,0,.71-.29l4.24-4.24A1,1,0,0,0,14.83,11.29Z"></path></svg></a></li>
+          <li><a class="opt" href="RecFacial.html" style="width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--color-border-primary); border-radius: 8px; background: var(--color-bg-primary); padding: 8px 12px; display: flex; align-items: center; gap: 14px; text-align: left; color: var(--color-text-label-default); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M12,2A10,10,0,0,0,4.65,18.76h0a10,10,0,0,0,14.7,0h0A10,10,0,0,0,12,2Zm0,18a8,8,0,0,1-5.55-2.25,6,6,0,0,1,11.1,0A8,8,0,0,1,12,20ZM10,10a2,2,0,1,1,2,2A2,2,0,0,1,10,10Zm8.91,6A8,8,0,0,0,15,12.62a4,4,0,1,0-6,0A8,8,0,0,0,5.09,16,7.92,7.92,0,0,1,4,12a8,8,0,0,1,16,0A7.92,7.92,0,0,1,18.91,16Z"></path></svg><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; color: var(--color-text-primary)">Reconhecimento facial</strong><small style="font-size: 14px; line-height: 19px">Com uma selfie e a foto do seu documento</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M14.83,11.29,10.59,7.05a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41L12.71,12,9.17,15.54a1,1,0,0,0,0,1.41,1,1,0,0,0,.71.29,1,1,0,0,0,.71-.29l4.24-4.24A1,1,0,0,0,14.83,11.29Z"></path></svg></a></li>
+        </ul>
+        <section aria-labelledby="semTit" style="margin-top: 16px; padding: 12px 14px; box-sizing: border-box; border: 1px solid #C5CFF4; border-radius: 8px; background: var(--color-bg-brand-subtle); display: flex; gap: 8px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-brand)"><path d="M11.29,15.29a1.58,1.58,0,0,0-.12.15.76.76,0,0,0-.09.18.64.64,0,0,0-.06.18,1.36,1.36,0,0,0,0,.2.84.84,0,0,0,.08.38.9.9,0,0,0,.54.54.94.94,0,0,0,.76,0,.9.9,0,0,0,.54-.54A1,1,0,0,0,13,16a1,1,0,0,0-.29-.71A1,1,0,0,0,11.29,15.29ZM12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8,8,0,0,1,12,20ZM12,7A3,3,0,0,0,9.4,8.5a1,1,0,1,0,1.73,1A1,1,0,0,1,12,9a1,1,0,0,1,0,2,1,1,0,0,0-1,1v1a1,1,0,0,0,2,0v-.18A3,3,0,0,0,12,7Z"></path></svg>
+          <div>
+            <h2 id="semTit" style="margin: 0; font-size: 15px; line-height: 20px; color: var(--color-text-brand-primary)">Não tem mais esse e-mail ou celular?</h2>
+            <p style="margin: 4px 0 0; font-size: 14px; line-height: 19px">Você ainda pode recuperar sozinho, sem ligar para ninguém.</p>
+            <a href="RecSemAcesso.html" style="font-size: 15px; font-weight: 600; color: var(--color-text-brand-primary); min-height: 32px; display: inline-flex; align-items: center; gap: 6px">Ver outras formas de confirmar<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M14.83,11.29,10.59,7.05a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41L12.71,12,9.17,15.54a1,1,0,0,0,0,1.41,1,1,0,0,0,.71.29,1,1,0,0,0,.71-.29l4.24-4.24A1,1,0,0,0,14.83,11.29Z"></path></svg></a>
+          </div>
+        </section>
+        <div style="margin-top: 16px; display: flex"><a href="Senha.html" style="min-height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 6px; color: var(--color-text-brand-primary); font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; text-decoration: underline">Cancelar</a></div>
+        <div style="margin-top: 20px; font-size: 12px; line-height: 16px; color: var(--color-text-label-default)">
+          <p style="margin: 0">Seus dados pessoais, senhas e informações da sua conta são privados.<br>Ninguém do Sebrae os solicitará por telefone ou WhatsApp.<br>Não compartilhe.</p>
+          <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px"><a href="Atendimento.html" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Quer ajuda? Acesse o serviço de atendimento</a><a href="#privacidade" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Privacidade</a></div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1024}}'>
+const STORIES = [{"src": "images/foto-1116432185.jpg", "pos": "center", "quote": "Com a consultoria do Sebrae, minha lavoura de mandioca virou negócio de família!", "who": "José Aparecido Lima - Sítio Boa Raiz", "city": "Cristalina, GO", "line": "#2FA58F"}, {"src": "images/foto-1358503502.jpg", "pos": "center", "quote": "Comecei cortando cabelo na garagem. Hoje tenho minha barbearia!", "who": "Rafael Nunes - Barbearia Navalha Fina", "city": "Recife, PE", "line": "#4CB0C0"}, {"src": "images/foto-1361068373.jpg", "pos": "center", "quote": "Organizei as finanças com um curso gratuito e meus doces viraram empresa!", "who": "Carla Mendes - Doces da Carla", "city": "Belo Horizonte, MG", "line": "#A863C8"}, {"src": "images/foto-1387860665.jpg", "pos": "center", "quote": "Hoje minha empresa é um sucesso! Pretendo expandir meus negócios este ano!", "who": "Helena Prado - Ateliê Barro Vivo", "city": "Cunha, SP", "line": "#A863C8"}, {"src": "images/foto-1854949942.jpg", "pos": "center", "quote": "Graças ao Sebrae, tirei minha cafeteria do papel!", "who": "Mariana Costa - Café da Esquina", "city": "Curitiba, PR", "line": "#4CB0C0"}];
+function pickStory() { /* Foto e história sorteadas a cada tela aberta, sem repetir a última */ let last = NaN; try { last = parseInt(sessionStorage.getItem('amei-foto'), 10); } catch (e) {} let i = Math.floor(Math.random() * STORIES.length); if (STORIES.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (STORIES.length - 1))) % STORIES.length; try { sessionStorage.setItem('amei-foto', String(i)); } catch (e) {} return i; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: pickStory() }; }
+  renderVals() { return { story: STORIES[this.state.i] }; }
+}
+</script>
+<script src="js/vendor/react.production.min.js"></script>
+<script src="js/vendor/react-dom.production.min.js"></script>
+<script src="js/dc.js"></script>
+</body>
+</html>

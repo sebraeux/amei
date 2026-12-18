@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atendimento pelo WhatsApp: volte para a conversa</title>
+<link rel="icon" href="images/logo-sebrae-azul.png">
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{
+--color-text-primary:#243342;
+--color-text-label-default:#525264;
+--color-text-tertiary:#757582;
+--color-text-placeholder:#757582;
+--color-text-brand-primary:#2a4fda;
+--color-text-negative:#b0222a;
+--color-text-positive:#0b7a4b;
+--color-bg-primary:#ffffff;
+--color-bg-brand-solid:#2a4fda;
+--color-bg-brand-subtle:#eef1fc;
+--color-bg-negative-subtle:#fdf1f1;
+--color-bg-positive-subtle:#e6f4ee;
+--color-bg-disabled:#f0f0f2;
+--color-border-primary:#757582;
+--color-border-brand:#2a4fda;
+--color-border-negative:#b0222a;
+--color-border-positive:#0b7a4b;
+--color-border-secondary:#d6d9e0;
+--color-icon-primary:#757582;
+--color-icon-brand:#2a4fda;
+--color-icon-positive:#0b7a4b;
+--color-focus-ring:#2a4fda;
+--color-focus-ring-error:#b0222a;
+}
+input::placeholder{color:var(--color-text-placeholder);opacity:1}
+input:focus{border-color:var(--color-border-brand);box-shadow:0 0 0 1px var(--color-border-brand)}
+input[aria-invalid=true]{border-color:var(--color-border-negative);box-shadow:0 0 0 1px var(--color-border-negative)}
+a{color:var(--color-text-brand-primary)}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+input[aria-invalid=true]:focus-visible{outline-color:var(--color-focus-ring-error)}
+.opt:hover{border-color:var(--color-border-brand);background:var(--color-bg-brand-subtle)}
+h1:focus{outline:none}
+/* fx-v1 */
+:root{--color-text-positive:#0b7a4b;--color-bg-brand-subtle:#eef1fc;--color-bg-positive-subtle:#e6f4ee;--color-bg-disabled:#f0f0f2;--color-border-positive:#0b7a4b;--color-border-secondary:#d6d9e0;--color-icon-positive:#0b7a4b;--color-focus-ring-error:#b0222a}
+@keyframes fx-enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes fx-msg{from{opacity:0;transform:translateY(-4px)}}
+@keyframes fx-pop{from{opacity:0;transform:scale(.6)}}
+main{animation:fx-enter .42s cubic-bezier(.2,.7,.2,1)}
+aside{animation:fx-fade .6s ease-out;view-transition-name:painel}
+.fx-msg{animation:fx-msg .22s ease-out}
+.fx-pop{animation:fx-pop .2s ease-out}
+input:not([type=checkbox]){transition:border-color .18s ease,box-shadow .18s ease,color .18s ease,background-color .18s ease}
+input:not([type=checkbox]):not([aria-invalid=true]):focus{border-color:var(--color-border-brand)!important;box-shadow:0 0 0 1px var(--color-border-brand)!important;color:var(--color-text-brand-primary)!important}
+input:not([type=checkbox]):focus-visible{outline:none}
+input[data-state=ok]:not(:focus){border-color:var(--color-border-positive)!important;box-shadow:0 0 0 1px var(--color-border-positive)!important}
+input[aria-invalid=true]{border-color:var(--color-border-negative)!important;box-shadow:0 0 0 1px var(--color-border-negative)!important;color:var(--color-text-negative)!important}
+input:disabled{background:var(--color-bg-disabled)!important;border-color:var(--color-border-secondary)!important;color:var(--color-text-tertiary)!important;cursor:not-allowed}
+a,button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+a:active,button:active{transform:translateY(1px)}
+.fx-tip:hover{background:var(--color-bg-brand-subtle)!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fx-out .18s ease-in both}
+::view-transition-new(root){animation:fx-enter .36s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* atd-v1 */
+textarea{transition:border-color .18s ease,box-shadow .18s ease}
+textarea::placeholder{color:var(--color-text-placeholder);opacity:1}
+textarea:focus{outline:none;border-color:var(--color-border-brand)!important;box-shadow:0 0 0 1px var(--color-border-brand)!important}
+.rad:hover{border-color:var(--color-border-brand)!important;background:var(--color-bg-brand-subtle)!important}
+.rad:has(input:checked){border-color:var(--color-border-brand)!important;box-shadow:0 0 0 1px var(--color-border-brand);background:var(--color-bg-brand-subtle)!important}
+.rad:has(input:focus-visible){outline:3px solid var(--color-focus-ring);outline-offset:2px}
+.btn2:hover{background:var(--color-bg-brand-subtle)!important}
+/*resp-login*/.r-mhead{display:none}@media (max-width: 900px){aside[style*="flex: 0 1 520px"]{display:none!important}.r-mhead{display:flex;flex:1 0 100%;height:56px;align-items:center;justify-content:center;background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-secondary)}.r-mhead img{height:32px;width:auto;display:block}section[style*="flex: 1 1 500px"]{flex-basis:100%!important;padding:0 24px!important}section[style*="flex: 1 1 500px"]>main{padding-top:24px!important;margin-top:0!important}}@media (max-width: 600px){section[style*="flex: 1 1 500px"]{padding:0 16px!important}[style*="padding: 24px 24px 20px"][style*="border-radius: 16px"]{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}[role="dialog"]{border-radius:12px!important}h1{font-size:22px!important;line-height:28px!important}main p{font-size:14px!important;line-height:20px!important}main [style*="margin-top: 24px"]{margin-top:16px!important}}/*/resp-login*/</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-template">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Figtree, system-ui, sans-serif; color: var(--color-text-label-default); background: var(--color-bg-primary)"><!--resp-head--><div class="r-mhead"><a href="Main.html" style="display:flex"><img src="images/logo-sebrae-azul.png" alt="Sebrae, ir para a página inicial" width="70" height="32"></a></div><!--/resp-head-->
+  <aside style="flex: 0 1 520px; min-height: 480px; position: relative; overflow: hidden; background: #14202C">
+    <img src="{{ story.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ story.pos }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.78) 100%)"></div>
+    <svg aria-hidden="true" viewBox="0 0 520 1024" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <polyline points="456,12 416,204 460,204 444,270 520,270 288,1024" fill="none" stroke="{{ story.line }}" stroke-width="2"></polyline>
+      <polyline points="462,14 422,230 466,230 450,300 522,300 292,1024" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"></polyline>
+    </svg>
+    <a href="Main.html" style="position: absolute; left: 20px; top: 32px; padding: 4px; border-radius: 4px; display: block; line-height: 0"><img src="images/logo-sebrae.png" alt="Sebrae, ir para a página inicial" style="width: 80px; height: auto"></a>
+    <figure style="position: absolute; left: 60px; right: 96px; bottom: 56px; margin: 0; color: #FFFFFF">
+      <blockquote style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; font-style: italic">“{{ story.quote }}”</blockquote>
+      <figcaption style="margin-top: 20px; font-size: 13px; line-height: 17px">{{ story.who }}<br>{{ story.city }}</figcaption>
+    </figure>
+  </aside>
+  <section style="flex: 1 1 500px; min-width: 0; position: relative; overflow: hidden; box-sizing: border-box; padding: 0 24px; display: flex">
+    <svg aria-hidden="true" viewBox="0 0 760 1024" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <path d="M40 0h100l-28 96H0z" fill="#F4F6FB"></path>
+      <path d="M60 56h440l-24 108H30z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M520 56h240v218H448z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+      <path d="M40 200h340l-60 560H0V200z" fill="#F8F9FD"></path>
+      <path d="M560 554h200v130H528z" fill="#F4F6FB"></path>
+      <path d="M640 800h120v164H612z" fill="none" stroke="#E4EAF7" stroke-width="1.5"></path>
+    </svg>
+    <main style="position: relative; width: 100%; max-width: 440px; margin: auto; padding: 32px 0">
+      <div style="box-sizing: border-box; background: var(--color-bg-primary); border: 1px solid var(--color-border-secondary); border-radius: 16px; box-shadow: 0 16px 40px rgba(36,51,66,0.12); padding: 24px 24px 20px; display: flex; flex-direction: column">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--color-border-secondary)"><span style="font-size: 13px; font-weight: 600; color: var(--color-text-label-default); display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--color-icon-brand)"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.1 19.3z"></path><path d="M9 10h.01"></path><path d="M12 10h.01"></path><path d="M15 10h.01"></path></svg>Atendimento pelo WhatsApp</span></span><span style="font-size: 13px; font-weight: 600; color: var(--color-text-label-default)">Passo 2 de 2</span></div>
+        <div style="position: relative; margin-bottom: 20px">
+          <div aria-hidden="true" style="position: absolute; top: 13px; left: 25.00%; right: 25.00%; height: 2px; background: var(--color-border-positive)"></div>
+          <ol aria-label="Etapas para continuar o atendimento" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 13px">
+            <li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-positive)"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-positive); background: var(--color-bg-primary); display: grid; place-items: center; color: var(--color-icon-positive)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: currentColor"><path d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path></svg></span><span>Entre na conta<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, concluída, 1 de 2</span></span></li><li aria-current="step" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--color-text-brand-primary); font-weight: 700"><span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--color-border-brand); background: var(--color-bg-primary); display: grid; place-items: center; font-size: 13px">2</span><span>Volte à conversa<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">, etapa atual, 2 de 2</span></span></li>
+          </ol>
+        </div>
+        <h1 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--color-text-primary)">Pronto, você entrou! Agora é só voltar para a conversa</h1>
+        <p style="margin: 4px 0 0; font-size: 15px; line-height: 20px; color: var(--color-text-label-default)">O atendente já sabe que é você. Continue de onde parou, sem repetir nada.</p>
+        <button type="button" onClick="{{ open }}" style="margin-top: 20px; min-height: 40px; padding: 0 20px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--color-bg-brand-solid); box-shadow: 0 2px 6px rgba(42,79,218,0.35); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; width: 100%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: currentColor"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.1 19.3z"></path><path d="M9 10h.01"></path><path d="M12 10h.01"></path><path d="M15 10h.01"></path></svg>Voltar ao WhatsApp</button>
+        <div role="status" aria-live="polite" style="min-height: 8px"><sc-if value="{{ opening }}" hint-placeholder-val="{{ false }}"><p class="fx-msg" style="margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--color-bg-positive-subtle); font-size: 14px; line-height: 19px; color: var(--color-text-primary); display: flex; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-positive)"><path d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path></svg><span>Abrindo o WhatsApp… Se ele não abrir, volte para a conversa pelo aplicativo. Você pode fechar esta página.</span></p></sc-if></div>
+        <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--color-border-secondary); display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 19px"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none; color: var(--color-icon-primary)"><path d="M12,2A10,10,0,0,0,4.65,18.76h0a10,10,0,0,0,14.7,0h0A10,10,0,0,0,12,2Zm0,18a8,8,0,0,1-5.55-2.25,6,6,0,0,1,11.1,0A8,8,0,0,1,12,20ZM10,10a2,2,0,1,1,2,2A2,2,0,0,1,10,10Zm8.91,6A8,8,0,0,0,15,12.62a4,4,0,1,0-6,0A8,8,0,0,0,5.09,16,7.920,7.920,0,0,1,4,12a8,8,0,0,1,16,0A7.920,7.920,0,0,1,18.91,16Z"></path></svg><span style="flex: 1">Você entrou como <strong style="color: var(--color-text-primary)">{{ who }}</strong>. Não é você? <a href="AtdWhats.html" style="font-weight: 700">Sair</a></span></div>
+        <div style="margin-top: 20px; font-size: 12px; line-height: 16px; color: var(--color-text-label-default)">
+          <p style="margin: 0">Seus dados pessoais, senhas e informações da sua conta são privados.<br>Ninguém do Sebrae os solicitará por telefone ou WhatsApp.<br>Não compartilhe.</p>
+          <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px"><a href="Atendimento.html" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Quer ajuda? Acesse o serviço de atendimento</a><a href="#privacidade" style="font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">Privacidade</a></div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1024}}'>
+const STORIES = [{"src": "images/foto-1116432185.jpg", "pos": "center", "quote": "Com a consultoria do Sebrae, minha lavoura de mandioca virou negócio de família!", "who": "José Aparecido Lima - Sítio Boa Raiz", "city": "Cristalina, GO", "line": "#2FA58F"}, {"src": "images/foto-1358503502.jpg", "pos": "center", "quote": "Comecei cortando cabelo na garagem. Hoje tenho minha barbearia!", "who": "Rafael Nunes - Barbearia Navalha Fina", "city": "Recife, PE", "line": "#4CB0C0"}, {"src": "images/foto-1361068373.jpg", "pos": "center", "quote": "Organizei as finanças com um curso gratuito e meus doces viraram empresa!", "who": "Carla Mendes - Doces da Carla", "city": "Belo Horizonte, MG", "line": "#A863C8"}, {"src": "images/foto-1387860665.jpg", "pos": "center", "quote": "Hoje minha empresa é um sucesso! Pretendo expandir meus negócios este ano!", "who": "Helena Prado - Ateliê Barro Vivo", "city": "Cunha, SP", "line": "#A863C8"}, {"src": "images/foto-1854949942.jpg", "pos": "center", "quote": "Graças ao Sebrae, tirei minha cafeteria do papel!", "who": "Mariana Costa - Café da Esquina", "city": "Curitiba, PR", "line": "#4CB0C0"}];
+function pickStory() { /* Foto e história sorteadas a cada tela aberta, sem repetir a última */ let last = NaN; try { last = parseInt(sessionStorage.getItem('amei-foto'), 10); } catch (e) {} let i = Math.floor(Math.random() * STORIES.length); if (STORIES.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (STORIES.length - 1))) % STORIES.length; try { sessionStorage.setItem('amei-foto', String(i)); } catch (e) {} return i; }
+function maskEmail(e) { const m = /^([^@]+)@(.+)$/.exec(e || ''); if (!m) return e; const u = m[1]; return (u.length <= 2 ? u[0] : u[0] + '•'.repeat(Math.max(3, u.length - 2)) + u[u.length - 1]) + '@' + m[2]; }
+function getAtd(k, d) { try { return sessionStorage.getItem('amei-atd-' + k) || d; } catch (e) { return d; } }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: pickStory(), opening: false }; }
+  renderVals() {
+    return {
+      story: STORIES[this.state.i], opening: this.state.opening,
+      who: maskEmail(getAtd('email', 'helena.prado@email.com')),
+      // No produto, abre o link da conversa (wa.me). No protótipo, só mostra a mensagem.
+      open: () => this.setState({ opening: true })
+    };
+  }
+}
+</script>
+<script src="js/vendor/react.production.min.js"></script>
+<script src="js/vendor/react-dom.production.min.js"></script>
+<script src="js/dc.js"></script>
+</body>
+</html>
